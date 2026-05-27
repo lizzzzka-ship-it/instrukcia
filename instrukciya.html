@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Актион — инструкция по загрузке документов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f9 0%, #e0e8f2 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 40px 24px;
+            color: #1e2f3e;
+        }
+
+        .document {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 48px 56px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1E3A6F, #2A5F9E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+            border-left: 6px solid #F5B042;
+            padding-left: 24px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1E3A6F;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid rgba(245, 176, 66, 0.3);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2c5a7a;
+            margin: 32px 0 12px 0;
+        }
+
+        p {
+            line-height: 1.5;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 32px 0 24px;
+        }
+
+        .card {
+            flex: 1 1 200px;
+            background: #F8FBFF;
+            border-radius: 28px;
+            padding: 24px 20px;
+            border: 1px solid #e2edf7;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+            border-color: #F5B042;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1E3A6F;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2c4a6e;
+            margin-bottom: 0;
+        }
+
+        .rules-block {
+            background: #FFF9EF;
+            border-radius: 28px;
+            padding: 24px 32px;
+            margin: 32px 0;
+            border-left: 8px solid #F5B042;
+        }
+
+        .rules-block strong {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 12px;
+            color: #c47d2a;
+        }
+
+        .rules-block li {
+            margin-left: 24px;
+            margin-bottom: 8px;
+        }
+
+        .yellow-banner {
+            background: linear-gradient(115deg, #FFF1DF 0%, #FFE6C7 100%);
+            border-radius: 36px;
+            padding: 32px 28px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 12px 18px -8px rgba(245, 176, 66, 0.2);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .yellow-banner:hover {
+            background: linear-gradient(115deg, #FFEBD4 0%, #FFE0C0 100%);
+        }
+
+        .btn-large {
+            display: inline-block;
+            background: #F5B042;
+            color: #1E3A6F;
+            font-weight: 800;
+            font-size: 1.2rem;
+            padding: 14px 36px;
+            border-radius: 60px;
+            text-decoration: none;
+            margin: 16px 0 12px;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(245, 176, 66, 0.3);
+            border: none;
+        }
+
+        .btn-large:hover {
+            background: #e09d28;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(245, 176, 66, 0.4);
+        }
+
+        .example-box {
+            background: #EFF6FF;
+            border-radius: 24px;
+            padding: 20px 28px;
+            margin: 20px 0;
+            border: 1px solid #cde3fc;
+        }
+
+        .status-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .status-item {
+            background: #F2F5F9;
+            border-radius: 60px;
+            padding: 10px 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .marker {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .marker-orange { background: #F5A623; box-shadow: 0 0 0 2px #ffe0aa; }
+        .marker-green { background: #2D9C5C; box-shadow: 0 0 0 2px #b8e6cc; }
+        .marker-red { background: #E05A5A; box-shadow: 0 0 0 2px #ffc9c9; }
+
+        .footer {
+            background: #F1F5F9;
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 48px;
+            font-size: 0.9rem;
+            color: #2c5a7a;
+        }
+
+        hr {
+            margin: 32px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #e0e8f0, transparent);
+        }
+
+        @media (max-width: 750px) {
+            .content {
+                padding: 28px 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+                padding-left: 16px;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .cards-grid {
+                flex-direction: column;
+            }
+        }
+
+        a {
+            color: #1E3A6F;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="document">
+    <div class="content">
+        <h1>📘 Как загрузить документы для получения диплома или удостоверения</h1>
+        <p>После того как вы закончите учиться по программам в школах Актиона, мы выдадим документ о дополнительном профессиональном образовании установленного образца. По Федеральному закону от 29.12.2012 № 273-ФЗ «Об образовании», чтобы выдать такой диплом или удостоверение, мы должны получить от вас личные документы.</p>
+
+        <h2>📋 Какие ваши личные документы нужны</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📇</div>
+                <h4>Паспорт</h4>
+                <p>чтобы корректно вписать ваши данные в новый документ.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🆔</div>
+                <h4>СНИЛС</h4>
+                <p>для передачи данных в Федеральный реестр документов об образовании.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎓</div>
+                <h4>Диплом о СПО/ВО</h4>
+                <p>подтверждает базовое образование (или справка, если вы студент).</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💍</div>
+                <h4>Свидетельство о браке</h4>
+                <p>если фамилия в паспорте и дипломе различаются.</p>
+            </div>
+        </div>
+
+        <h2>🔐 Как сдать документы</h2>
+        <p>Вы можете сдать нам копии документов через защищенный сервис <strong>«Мои документы»</strong> в Личном кабинете. Данные сохранятся на серверах с несколькими уровнями защиты. Доступ есть только у сертифицированных сотрудников.</p>
+
+        <h2>🚪 Как попасть в сервис «Мои документы»</h2>
+        <p>Перейти в сервис можно по ссылке <strong>https://docs.id2.action-media.ru/</strong> или в школе в разделе «Мое обучение» по жёлтому баннеру с кнопкой «Загрузить документы» (кнопка появляется после старта обучения).</p>
+
+        <!-- Жёлтый баннер с активной ссылкой на docs.id2.action-media.ru -->
+        <a href="https://docs.id2.action-media.ru/" target="_blank" style="text-decoration: none;">
+            <div class="yellow-banner">
+                <div style="font-size: 1.3rem; font-weight: 800;">📎 Чтобы получить диплом, загрузите паспорт и другие документы</div>
+                <span class="btn-large">📤 Загрузить документы</span>
+                <p style="font-size: 0.85rem; margin-top: 8px;">Перед загрузкой ознакомьтесь с Пользовательским соглашением и Политикой обработки персональных данных.</p>
+            </div>
+        </a>
+
+        <h2>✍️ Как правильно заполнить поля</h2>
+        <div class="rules-block">
+            <strong>📌 Важные правила загрузки документов</strong>
+            <ul style="margin-top: 8px; padding-left: 20px;">
+                <li>Копию паспорта делайте без бликов на ключевой информации.</li>
+                <li>У диплома нужен полный разворот с регистрационным номером.</li>
+                <li>Номер СНИЛС впишите в Личном кабинете и кликните рядом, чтобы сохранить.</li>
+                <li>Даты выдачи документов должны быть раньше даты начала обучения.</li>
+            </ul>
+        </div>
+
+        <h3>🔹 Общая информация</h3>
+        <p>Перейдите в раздел «Общая информация» по кнопке «Заполнить». Проверьте и дозаполните поля.</p>
+        <div class="example-box">
+            <strong>🧑 Пример данных клиента</strong><br>
+            E-mail: ivanov@mail.ru<br>
+            Телефон: 9161001001<br>
+            Адрес доставки диплома: Москва, ул. Правды, 1-100<br>
+            Адрес регистрации: Москва, ул. Правды, 1-100
+        </div>
+
+        <h3>🆔 Паспорт</h3>
+        <p>Загрузите скан паспорта (фото .jpg/.png или .pdf). Если фото хорошего качества, система распознает данные сама — проверьте и исправьте при ошибке. Избегайте бликов и обрезанных краёв.</p>
+        <p><em>Если в «Адресе регистрации» нет корпуса или строения — оставьте поля пустыми.</em></p>
+
+        <h3>📇 СНИЛС</h3>
+        <p>Укажите номер СНИЛС для внесения диплома в Федеральный реестр (основание — постановление Правительства от 31.10.2020 № 1776).</p>
+
+        <h3>🎓 Диплом об образовании</h3>
+        <p>Загрузите скан диплома о высшем или среднем профессиональном образовании (jpg или pdf). <strong>Сертификаты о курсах не подойдут</strong> — документ о дополнительном профессиональном образовании можно выдать лишь тем, кто ранее получил или получает СПО/ВО.</p>
+
+        <h3>💒 Свидетельство о браке</h3>
+        <p>Если фамилия в паспорте и дипломе различается — загрузите свидетельство о браке (jpg или pdf).</p>
+
+        <h2>✅ Что будет после загрузки всех документов</h2>
+        <p>Проверьте маркеры статуса возле каждого раздела. После загрузки документов и заполнения полей они станут <strong>оранжевыми</strong> — документы на проверке. Когда проверят — станут <strong>зелёными</strong>. Если у специалистов возникнут вопросы — индикатор станет <strong>красным</strong> с пояснением ошибки.</p>
+        
+        <div class="status-row">
+            <div class="status-item"><span class="marker marker-orange"></span> На проверке (оранжевый)</div>
+            <div class="status-item"><span class="marker marker-green"></span> Принято (зелёный)</div>
+            <div class="status-item"><span class="marker marker-red"></span> Требуется правка (красный)</div>
+        </div>
+
+        <p>Если документы загружены качественно и подходят — они переедут в раздел «Принятые документы», и все кружочки станут зелёными. Это значит, что <strong>примерно через две недели</strong> после окончания обучения диплом придёт по «Почте России».</p>
+
+        <hr>
+        <div class="footer">
+            🌟 Актион — забота о вашем образовании. Если остались вопросы — напишите в поддержку в Личном кабинете.
+        </div>
+        <p style="text-align: center; font-size: 0.7rem; margin-top: 24px; color: #6c86a3;">Содержание полностью соответствует официальной инструкции Актиона</p>
+    </div>
+</div>
+</body>
+</html>
